@@ -21,6 +21,13 @@ Open TikTok and a 60-second lesson comes first. Then you decide if you still wan
 ### Try it: today's question
 
 <!-- question:start -->
+
+**Who lived closer in time to T. rex?**
+
+<details><summary>Stegosaurus</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>They were neighbors</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>Humans</summary><blockquote><b>Right.</b> Stegosaurus lived about 150 million years ago and T. rex about 68 to 66 million. That puts T. rex closer to you.</blockquote></details>
+
 <!-- question:end -->
 
 ## Practice
