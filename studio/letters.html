@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#888}canvas{display:block}</style>
+<canvas id="c" width="960" height="960"></canvas>
+<script>
+// The two 3D letters of the header. window.draw('p' | 'o', t) paints one frame; t runs 0..1 and loops.
+const gl = document.getElementById('c').getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+const VS = `#version 300 es
+in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+const HEAD = `#version 300 es
+precision highp float; out vec4 o; uniform float t; uniform vec2 res; uniform float turn;
+#define TAU 6.28318530718
+`;
+// P: liquid chrome, ray marched. Droplets leave the letter and melt back into it.
+const P = HEAD + `
+float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+float seg(vec2 p,vec2 a,vec2 b){ vec2 q=p-a,d=b-a; return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.)); }
+mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+float tube(float d,float z,float r){ return length(vec2(d,z))-r; }
+float map(vec3 p){
+  float w=TAU*t;
+  vec3 q=p; q.xz*=rot(.42*sin(w)+.12); q.yz*=rot(.10*cos(w));
+  float swell=.022*sin(q.y*5.+w)+.018*sin(q.x*6.-2.*w+q.y*3.);
+  float stem=tube(seg(q.xy,vec2(-.40,-.78),vec2(-.40,.66)),q.z,.235+swell+.03*smoothstep(-.4,-.9,q.y));
+  vec2 c=q.xy-vec2(.10,.27); float R=.39;
+  float arc=c.x>0.?abs(length(c)-R):min(length(c-vec2(0,R)),length(c+vec2(0,R)));
+  float bowl=min(arc,min(seg(q.xy,vec2(-.40,.66),vec2(.10,.66)),seg(q.xy,vec2(-.40,-.12),vec2(.10,-.12))));
+  float d=smin(stem,tube(bowl,q.z,.185+swell),.16);
+  float a=.5-.5*cos(w);
+  d=smin(d,length(q-vec3(-.02+.42*a,-.42-.26*a,.06))-(.085+.03*a),.34);
+  d=smin(d,length(q-vec3(.60+.16*sin(w+1.),.62+.20*cos(w+1.),.05))-.075,.26);
+  d=smin(d,length(q-vec3(-.74+.10*cos(w+2.4),.05+.34*sin(w+2.4),.0))-.055,.20);
+  return d;
+}
+vec3 nrm(vec3 p){ vec2 e=vec2(.0012,0); return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx))); }
+float env(vec3 d){
+  float az=atan(d.x,d.z), flat_=smoothstep(1.,.80,abs(d.y)), v=d.y+flat_*(.10*sin(az*2.+.6)+.05*sin(az*5.+TAU*t));
+  float l=mix(.42,1.05,smoothstep(.10,.85,v));
+  l=mix(l,.02,smoothstep(.20,.09,v)*smoothstep(-.34,-.16,v));
+  l=mix(l,mix(.92,.30,smoothstep(-.30,-1.,v)),smoothstep(-.18,-.36,v));
+  l+=1.1*smoothstep(.30,.16,abs(az-1.05))*smoothstep(.15,.35,d.y)*smoothstep(.95,.75,d.y);
+  l=mix(l,.05,smoothstep(.16,.06,abs(az+1.25))*smoothstep(-.1,.2,d.y)*smoothstep(.95,.75,d.y));
+  return l;
+}
+void main(){
+  vec2 u=(gl_FragCoord.xy*2.-res)/res.y; u=u*1.13+vec2(-.02,-.05);
+  vec3 bg=vec3(.925,.925,.917);
+  vec3 ro=vec3(u*.92,3.),rd=normalize(vec3(u*.03,-1.)); float s=0.; bool hit=false;
+  for(int i=0;i<110;i++){ float d=map(ro+rd*s); if(d<.0006){hit=true;break;} s+=d*.75; if(s>6.)break; }
+  vec3 col=bg;
+  if(hit){
+    vec3 p=ro+rd*s,n=nrm(p),r=reflect(rd,n);
+    float occ=clamp(.35+.65*map(p+r*.22)/.22,0.,1.);
+    float l=env(r)*mix(.35,1.,occ);
+    float f=pow(1.-max(dot(n,-rd),0.),4.);
+    l=mix(l,.9,f*.55);
+    l=l<.5?l*l*2.:1.-(1.-min(l,1.))*(1.-min(l,1.))*2.;
+    col=mix(vec3(.03,.03,.035),vec3(1.,1.,.995),clamp(l,0.,1.));
+  }
+  o=vec4(col,1.);
+}`;
+// O: a soap bubble on blue, with the same window highlights as the bubbles in the app.
+const O = HEAD + `
+float blob(vec2 p,vec2 c,vec2 r,float a){ p-=c; float s=sin(a),k=cos(a); p=mat2(k,-s,s,k)*p; return length(p/r); }
+vec4 bubble(vec2 p,float R,float ph){
+  float th=atan(p.y,p.x),w=TAU*t+ph;
+  float r=R*(1.+.020*cos(2.*th+w)+.013*cos(3.*th-w)+.006*cos(5.*th+2.*w));
+  float q=length(p)/r, px=3./res.y/r, m=smoothstep(1.+px,1.-px,q); q=min(q,1.);
+  float z=sqrt(1.-q*q);
+  float rim=pow(q,5.);
+  float film=.5+.5*sin(9.*z+2.*th+w);
+  vec3 tint=mix(vec3(.80,.90,1.),mix(vec3(1.,.72,.90),vec3(.66,1.,.90),film),.55*smoothstep(.55,1.,q));
+  float a=.02+.93*rim*(.86+.14*sin(th*2.-w))+.10*smoothstep(.35,1.,q);
+  vec2 g=p/r;
+  float hi=smoothstep(1.06,.94,blob(g,vec2(-.30,.52),vec2(.27,.155),.42));
+  float lo=smoothstep(1.4,.5,blob(g,vec2(-.70,.02),vec2(.085,.27),-.06))*.55+smoothstep(1.5,.4,blob(g,vec2(.40,-.58),vec2(.24,.10),.62))*.45;
+  vec3 c=mix(tint,vec3(1),max(hi,lo));
+  a=max(a,max(hi,lo*.9));
+  return vec4(c,a*m);
+}
+void main(){
+  vec2 u=(gl_FragCoord.xy*2.-res)/res.y; float w=TAU*t;
+  vec3 col=vec3(.039,.435,.922);
+  vec2 c=vec2(.018*sin(w),.030*cos(w));
+  col=mix(col,vec3(.02,.27,.74),smoothstep(1.02,.80,length(u-c)/.80));
+  vec4 b=bubble(u-c,.80,0.); col=mix(col,b.rgb,b.a);
+  float k=fract(t+.15); vec2 s1=vec2(.86+.04*sin(TAU*k*2.),mix(-1.2,1.2,k)); b=bubble(u-s1,.105,1.); col=mix(col,b.rgb,b.a);
+  k=fract(t+.62); vec2 s2=vec2(-.89+.03*sin(TAU*k*2.+1.),mix(-1.15,1.15,k)); b=bubble(u-s2,.065,2.); col=mix(col,b.rgb,b.a);
+  o=vec4(col,1.);
+}`;
+function prog(fs){ const p=gl.createProgram(); for(const [ty,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){ const s=gl.createShader(ty); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p,s);} gl.linkProgram(p); return p; }
+const programs={p:prog(P),o:prog(O)};
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+window.draw=(k,t)=>{ const p=programs[k]; gl.useProgram(p); const a=gl.getAttribLocation(p,'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  gl.uniform1f(gl.getUniformLocation(p,'t'),t); gl.uniform2f(gl.getUniformLocation(p,'res'),960,960); gl.drawArrays(gl.TRIANGLES,0,3); return document.getElementById('c').toDataURL('image/png'); };
+</script>

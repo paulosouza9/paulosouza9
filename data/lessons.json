@@ -1,0 +1,23 @@
+[
+  { "q": "Who lived closer in time to T. rex?", "a": ["Humans", "Stegosaurus", "They were neighbors"], "why": "Stegosaurus lived about 150 million years ago and T. rex about 68 to 66 million. That puts T. rex closer to you." },
+  { "q": "Quick, no calculator: what is 4% of 75?", "a": ["3", "30", "0.3"], "why": "x% of y is the same as y% of x. So flip it: 75% of 4 is 3." },
+  { "q": "Did Vikings wear horned helmets?", "a": ["No, that's a later myth", "Yes, always", "Only kings did"], "why": "Real Viking helmets had no horns. The image comes mostly from 19th-century costume design." },
+  { "q": "Why do plane crashes feel more common than they are?", "a": ["They're vivid and memorable", "They happen daily", "Statistics say so"], "why": "We judge how likely something is by how easily an example comes to mind. That is the availability heuristic." },
+  { "q": "What share of your energy does your brain use?", "a": ["About 20%", "About 2%", "About 60%"], "why": "It is only about 2% of your body weight, but it uses around 20% of the energy." },
+  { "q": "Ice cream sales and shark attacks rise together. Why?", "a": ["A third factor: summer", "Sharks love ice cream", "Ice cream causes attacks"], "why": "Summer drives both. Two things moving together doesn't mean one causes the other." },
+  { "q": "Which ancient wonder is still standing?", "a": ["The Great Pyramid of Giza", "The Colossus of Rhodes", "The Lighthouse of Alexandria"], "why": "Of the seven, only the Great Pyramid is left. It was also the oldest." },
+  { "q": "Which two keys have small bumps on them?", "a": ["F and J", "A and ;", "G and H"], "why": "They let your index fingers find home without looking down." },
+  { "q": "A shop writes \"was €200, now €99\". What is it using?", "a": ["Anchoring", "Scarcity", "Social proof"], "why": "The first number you see shapes your judgment. Next to €200, €99 feels cheap." },
+  { "q": "What makes scrolling so hard to stop?", "a": ["Unpredictable rewards", "Bright colors", "Long videos"], "why": "Not knowing what the next swipe will bring is what keeps you swiping. Slot machines work the same way." },
+  { "q": "How should you handle a decision you can reverse?", "a": ["Decide quickly, then adjust", "Research it for months", "Avoid it"], "why": "Jeff Bezos splits decisions into one-way and two-way doors. Two-way doors deserve speed, one-way doors deserve care." },
+  { "q": "Who reached the South Pole first?", "a": ["Roald Amundsen", "Robert Scott", "Ernest Shackleton"], "why": "Amundsen's team got there in December 1911, about five weeks before Scott's." },
+  { "q": "Which one is a straw man?", "a": ["Twisting a view to attack it", "Asking for evidence", "Agreeing politely"], "why": "\"You want less homework? So you hate education!\" It swaps the real point for a weaker one, then attacks that." },
+  { "q": "What stayed inside Pandora's jar?", "a": ["Hope", "Love", "Gold"], "why": "She let the evils out into the world, and only hope stayed inside. It was a jar in the Greek story; the box came later." },
+  { "q": "How much of Earth's surface is ocean?", "a": ["About 71%", "About 50%", "About 95%"], "why": "Oceans cover about 71% of it." },
+  { "q": "Your work isn't as good as your taste. How do you close the gap?", "a": ["Make a lot of work", "Stop creating", "Only study the greats"], "why": "Ira Glass calls it the gap between your taste and your skill. A large volume of work is what closes it." },
+  { "q": "In poker, which hand is strongest?", "a": ["Flush", "Straight", "Three of a kind"], "why": "From the top: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind." },
+  { "q": "What helped decode Egyptian hieroglyphs?", "a": ["The Rosetta Stone", "The Sphinx", "A pharaoh's diary"], "why": "It carries the same text in three scripts, which helped crack them in the 1820s." },
+  { "q": "What is the maximum number of bitcoins?", "a": ["21 million", "1 billion", "There isn't one"], "why": "The cap is written into Bitcoin's code. That built-in scarcity is a big part of its appeal." },
+  { "q": "What is interleaving?", "a": ["Mixing problem types in one session", "Studying one topic for weeks", "Learning with music on"], "why": "It feels harder than drilling one type, but it teaches you to pick the right method." },
+  { "q": "In a spreadsheet, what does $A$1 do?", "a": ["Stays locked when you copy it", "Turns the cell bold", "Formats it as dollars"], "why": "Plain A1 shifts as you copy the formula elsewhere. The dollar signs hold it still." }
+]
