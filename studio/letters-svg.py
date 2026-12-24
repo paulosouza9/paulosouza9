@@ -1,4 +1,4 @@
-"""Draws the three vector letters of the header: A (price chart), U (XP glass) and L (floor plan).
+"""Draws the vector tiles of the header: A (price chart), U (XP glass), L (floor plan) and the full stop (Glint).
 
     python3 studio/letters-svg.py <a bold font with Latin digits>
 
@@ -54,7 +54,7 @@ for i in range(9):
     inset = 0 if up else 1.3
     body += f'<path stroke="#fff" stroke-width="2.4" d="M{x} {y - h / 2 - 10:g}v{h + 20}"/>'
     body += f'<rect class="c {"up" if up else "dn"}" {delay} x="{x - 6.5 + inset:g}" y="{y - h / 2 + inset:g}" width="{13 - 2 * inset:g}" height="{h - 2 * inset:g}" {fill}/>'
-bar = '<g class="p"><path class="d" fill="none" stroke="#8d8d94" stroke-width="2" d="M0 122h200"/><path fill="#fff" d="M62 116.500h76v11h-76z"/></g>'
+bar = '<g class="p"><path class="d" fill="none" stroke="#8d8d94" stroke-width="2" d="M0 122h200"/><path fill="#fff" d="M62 116.5h76v11h-76z"/></g>'
 svg("a.svg", "A, drawn as a price chart", "#0d0d0f", css, bar + body)
 
 # U: a glass that fills one lesson at a time, then bursts and starts again.
@@ -131,4 +131,25 @@ body = (
     f'<path transform="rotate(-90 27 105)" d="{text("7 m", 27, 109.5, 13)}"/></g>'
 )
 svg("l.svg", "L, the floor plan of a flat", "#ffbd2e", css, body)
+# The full stop: Glint's orb. It looks along the letters, blinks and hops.
+stops = lambda *cs: "".join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{a}"/>' for o, c, a in cs)
+css = (
+    ".b{transform-origin:100px 172px;animation:hop 8s cubic-bezier(.45,0,.55,1) infinite}"
+    "@keyframes hop{0%,62%,78%,100%{transform:none}65%{transform:scale(1.07,.92)}69%{transform:translateY(-22px) scale(.97,1.04)}73%{transform:scale(1.06,.94)}}"
+    ".e{animation:look 8s cubic-bezier(.65,0,.35,1) infinite}"
+    "@keyframes look{0%,14%{transform:translate(-15px,-3px)}18%,30%{transform:translate(-15px,8px)}34%,46%{transform:translate(-4px,-9px)}50%,60%{transform:translate(9px,0)}66%,78%{transform:translate(0,2px)}84%,100%{transform:translate(-15px,-3px)}}"
+    ".k{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{0%,40%,46%,88%,94%,100%{transform:none}43%,91%{transform:scaleY(.08)}}"
+    "@media (prefers-reduced-motion:reduce){.e{transform:translate(-12px,-2px)}}"
+)
+svg(
+    "glint.svg", "A full stop with two eyes: Glint", "#10152b", css,
+    f'<defs><radialGradient id="g" cx=".4" cy=".34" r=".7">{stops((0, "#fff", 1), (0.45, "#e3ecff", 1), (1, "#a9c0fa", 1))}</radialGradient>'
+    f'<radialGradient id="p" cx=".62" cy=".92" r=".5">{stops((0, "#ffb894", 0.95), (1, "#ffb894", 0))}</radialGradient>'
+    f'<radialGradient id="v" cx=".22" cy=".62" r=".42">{stops((0, "#7d8ff6", 0.8), (1, "#7d8ff6", 0))}</radialGradient>'
+    f'<linearGradient id="r" x1="0" y1="1" x2="1" y2="0">{stops((0, "#ffc58c", 1), (0.45, "#eebffd", 1), (1, "#1f9bff", 1))}</linearGradient></defs>'
+    '<g class="b"><g fill="url(#g)"><circle cx="100" cy="110" r="62"/></g><circle cx="100" cy="110" r="62" fill="url(#v)"/><circle cx="100" cy="110" r="62" fill="url(#p)"/>'
+    '<circle cx="100" cy="110" r="59" fill="none" stroke="url(#r)" stroke-width="6"/><ellipse cx="78" cy="75" rx="21" ry="9.5" fill="#fff" opacity=".85" transform="rotate(-24 78 75)"/>'
+    '<g class="e"><g class="k"><path fill="#10152b" d="M83 95a6.5 6.5 0 0 1 13 0v20a6.5 6.5 0 0 1-13 0zM107 95a6.5 6.5 0 0 1 13 0v20a6.5 6.5 0 0 1-13 0z"/>'
+    '<g fill="#fff"><circle cx="87.5" cy="95" r="2.5"/><circle cx="111.5" cy="95" r="2.5"/></g></g></g></g>',
+)
 print({p.name: p.stat().st_size for p in OUT.glob("*.svg")})

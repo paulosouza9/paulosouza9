@@ -1,6 +1,6 @@
-<a href="https://mercuryjournal.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero/p-still.webp"><img src="assets/hero/p.webp" width="20%" align="top" alt="P in liquid chrome"></picture></a><a href="https://my.mercuryjournal.app"><img src="assets/hero/a.svg" width="20%" align="top" alt="A drawn as a price chart"></a><a href="https://skillmaxx.app"><img src="assets/hero/u.svg" width="20%" align="top" alt="U as a glass filling up"></a><a href="https://construction.skillmaxx.app"><img src="assets/hero/l.svg" width="20%" align="top" alt="L as the floor plan of a flat"></a><a href="https://github.com/paulosouza9/bubbles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero/o-still.webp"><img src="assets/hero/o.webp" width="20%" align="top" alt="O as a soap bubble"></picture></a>
+<a href="https://mercuryjournal.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero/p-still.webp"><img src="assets/hero/p.webp" width="16.66%" align="top" alt="P in liquid chrome"></picture></a><a href="https://my.mercuryjournal.app"><img src="assets/hero/a.svg" width="16.66%" align="top" alt="A drawn as a price chart"></a><a href="https://skillmaxx.app"><img src="assets/hero/u.svg" width="16.66%" align="top" alt="U as a glass filling up"></a><a href="https://construction.skillmaxx.app"><img src="assets/hero/l.svg" width="16.66%" align="top" alt="L as the floor plan of a flat"></a><a href="https://github.com/paulosouza9/bubbles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero/o-still.webp"><img src="assets/hero/o.webp" width="16.66%" align="top" alt="O as a soap bubble"></picture></a><a href="https://glint-landing-ten.vercel.app"><img src="assets/hero/glint.svg" width="16.66%" align="top" alt="and a full stop with two eyes"></a>
 
-I'm Paulo, founder of [Mercury Journal](https://mercuryjournal.app). I design, build and ship my own products. Every letter up there is made from one of them, so click the one you like.
+I'm Paulo, founder of [Mercury Journal](https://mercuryjournal.app). I design, build and ship my own products. Every letter up there is made from one of them, so click the one you like. The full stop with the eyes is Glint.
 
 ## Mercury Journal
 
@@ -21,13 +21,6 @@ Open TikTok and a 60-second lesson comes first. Then you decide if you still wan
 ### Try it: today's question
 
 <!-- question:start -->
-
-**Who lived closer in time to T. rex?**
-
-<details><summary>Stegosaurus</summary><blockquote>Not that one. Try another.</blockquote></details>
-<details><summary>They were neighbors</summary><blockquote>Not that one. Try another.</blockquote></details>
-<details><summary>Humans</summary><blockquote><b>Right.</b> Stegosaurus lived about 150 million years ago and T. rex about 68 to 66 million. That puts T. rex closer to you.</blockquote></details>
-
 <!-- question:end -->
 
 ## Practice
@@ -45,6 +38,14 @@ One learning engine, five sites, 469 lessons. You learn by doing the work: readi
 A financial plan is a lot to take in at once, so this one comes as glass bubbles you can step inside. A voice explains each one at your level. I built it with React and Three.js for the Sherpas x UPV Sigma Data Club hackathon in November 2026. The households in it are fictional.
 
 **[See the code](https://github.com/paulosouza9/bubbles)**
+
+## Glint
+
+<a href="https://glint-landing-ten.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/glint-phone.webp"><img src="assets/glint.webp" width="100%" align="top" alt="Glint, your AI design reviewer: a glass orb with two eyes above a demo where three redesigns of a dashboard are waiting for a choice"></picture></a>
+
+Coding agents write the screens, but nobody looks at them. Glint does: it opens your app on desktop and phone, points at what feels off and previews up to three fixes. You choose what ships. It runs on your own Mac, and the waitlist is open.
+
+**[Meet Glint](https://glint-landing-ten.vercel.app)** · [X](https://x.com/glintui)
 
 <!-- merged:start -->
 

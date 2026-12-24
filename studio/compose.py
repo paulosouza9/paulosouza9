@@ -69,6 +69,8 @@ for name, colour in (("finance", "#85e3b2"), ("mir", "#bcb4ff"), ("medicina", "#
     save(on(colour, (W // 3, 600), sheet(f"practice-{name}-phone", 460, 370), 52), f"practice-{name}", 90)
 
 save(crop("bubbles-phone", PHONE, 850, 820), "bubbles-phone")
+save(crop("glint", W, 1280, 1440), "glint", 88)
+save(crop("glint-phone", PHONE, 900, 390), "glint-phone", 88)
 
 # Bubbles: the camera move, smooth while it travels and sparse while it rests, fading into its own start.
 rec = SHOTS / "bubbles-rec"
