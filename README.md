@@ -22,11 +22,11 @@ Open TikTok and a 60-second lesson comes first. Then you decide if you still wan
 
 <!-- question:start -->
 
-**Quick, no calculator: what is 4% of 75?**
+**Did Vikings wear horned helmets?**
 
-<details><summary>0.3</summary><blockquote>Not that one. Try another.</blockquote></details>
-<details><summary>3</summary><blockquote><b>Right.</b> x% of y is the same as y% of x. So flip it: 75% of 4 is 3.</blockquote></details>
-<details><summary>30</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>No, that's a later myth</summary><blockquote><b>Right.</b> Real Viking helmets had no horns. The image comes mostly from 19th-century costume design.</blockquote></details>
+<details><summary>Yes, always</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>Only kings did</summary><blockquote>Not that one. Try another.</blockquote></details>
 
 <!-- question:end -->
 
@@ -56,17 +56,17 @@ Coding agents write the screens, but nobody looks at them. Glint does: it opens 
 
 <!-- merged:start -->
 
-## 99 pull requests merged into other people's projects
+## 144 pull requests merged into other people's projects
 
-<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9%20-user%3Apaulosouza9"><picture><source media="(max-width: 600px)" srcset="assets/merged-phone.svg"><img src="assets/merged.svg" width="100%" align="top" alt="One square per merged pull request: vprusso/toqito 29, CrossGL/crosstl 12, Siddhant-K-code/agent-trace 12, VUILabsAI/Luna-Translator 10, zzet/gortex 6, google/go-github 5, prapaa-ai/agav 4, secfoo-com/secfoo 4, stablyai/orca 4, gopasspw/gopass 3, version-fox/vfox 3, vshulcz/deja-vu 3, awslabs/cli-agent-orchestrator 2, msoedov/agentic_security 1, reticlehq/reticle 1."></picture></a>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9%20-user%3Apaulosouza9"><picture><source media="(max-width: 600px)" srcset="assets/merged-phone.svg"><img src="assets/merged.svg" width="100%" align="top" alt="One square per merged pull request: vprusso/toqito 29, VUILabsAI/Luna-Translator 21, Siddhant-K-code/agent-trace 17, CrossGL/crosstl 12, google/go-github 11, secfoo-com/secfoo 7, mph-/lcapy 6, prapaa-ai/agav 6, zzet/gortex 6, opengeos/GeoLibre 5, stablyai/orca 4, version-fox/vfox 4, vshulcz/deja-vu 4, gopasspw/gopass 3, lancedb/lancedb 3, awslabs/cli-agent-orchestrator 2, msoedov/agentic_security 2, EschatiaLabs/localdive 1, reticlehq/reticle 1."></picture></a>
 
-One square is one merged pull request, in [toqito](https://github.com/vprusso/toqito/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [crosstl](https://github.com/CrossGL/crosstl/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [agent-trace](https://github.com/Siddhant-K-code/agent-trace/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [Luna-Translator](https://github.com/VUILabsAI/Luna-Translator/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [gortex](https://github.com/zzet/gortex/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [go-github](https://github.com/google/go-github/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [agav](https://github.com/prapaa-ai/agav/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [secfoo](https://github.com/secfoo-com/secfoo/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [orca](https://github.com/stablyai/orca/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [gopass](https://github.com/gopasspw/gopass/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [vfox](https://github.com/version-fox/vfox/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [deja-vu](https://github.com/vshulcz/deja-vu/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [cli-agent-orchestrator](https://github.com/awslabs/cli-agent-orchestrator/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [agentic\_security](https://github.com/msoedov/agentic_security/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9) and [reticle](https://github.com/reticlehq/reticle/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9).
+One square is one merged pull request, in [toqito](https://github.com/vprusso/toqito/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [Luna-Translator](https://github.com/VUILabsAI/Luna-Translator/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [agent-trace](https://github.com/Siddhant-K-code/agent-trace/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [crosstl](https://github.com/CrossGL/crosstl/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [go-github](https://github.com/google/go-github/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [secfoo](https://github.com/secfoo-com/secfoo/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [lcapy](https://github.com/mph-/lcapy/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [agav](https://github.com/prapaa-ai/agav/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [gortex](https://github.com/zzet/gortex/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [GeoLibre](https://github.com/opengeos/GeoLibre/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [orca](https://github.com/stablyai/orca/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [vfox](https://github.com/version-fox/vfox/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [deja-vu](https://github.com/vshulcz/deja-vu/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [gopass](https://github.com/gopasspw/gopass/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [lancedb](https://github.com/lancedb/lancedb/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [cli-agent-orchestrator](https://github.com/awslabs/cli-agent-orchestrator/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [agentic\_security](https://github.com/msoedov/agentic_security/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9), [localdive](https://github.com/EschatiaLabs/localdive/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9) and [reticle](https://github.com/reticlehq/reticle/pulls?q=is%3Apr%20is%3Amerged%20author%3Apaulosouza9).
 
 The latest three:
 
-- [fix(pwgen): read every character class of a password rule](https://github.com/gopasspw/gopass/pull/3865) in gopasspw/gopass
-- [fix(secrets): keep comments around the YAML section](https://github.com/gopasspw/gopass/pull/3866) in gopasspw/gopass
-- [fix(tempfile): do not leak the macOS ramdisk when cancelled](https://github.com/gopasspw/gopass/pull/3867) in gopasspw/gopass
+- [fix(android): do not stop the microphone service while it starts](https://github.com/VUILabsAI/Luna-Translator/pull/210) in VUILabsAI/Luna-Translator
+- [fix(macos): keep capturing after the input device changed](https://github.com/VUILabsAI/Luna-Translator/pull/209) in VUILabsAI/Luna-Translator
+- [fix(android): notice when the connection to the workspace is lost](https://github.com/VUILabsAI/Luna-Translator/pull/208) in VUILabsAI/Luna-Translator
 
 <!-- merged:end -->
 
