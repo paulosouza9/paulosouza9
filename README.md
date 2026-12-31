@@ -22,11 +22,11 @@ Open TikTok and a 60-second lesson comes first. Then you decide if you still wan
 
 <!-- question:start -->
 
-**Which ancient wonder is still standing?**
+**Which two keys have small bumps on them?**
 
-<details><summary>The Colossus of Rhodes</summary><blockquote>Not that one. Try another.</blockquote></details>
-<details><summary>The Lighthouse of Alexandria</summary><blockquote>Not that one. Try another.</blockquote></details>
-<details><summary>The Great Pyramid of Giza</summary><blockquote><b>Right.</b> Of the seven, only the Great Pyramid is left. It was also the oldest.</blockquote></details>
+<details><summary>G and H</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>F and J</summary><blockquote><b>Right.</b> They let your index fingers find home without looking down.</blockquote></details>
+<details><summary>A and ;</summary><blockquote>Not that one. Try another.</blockquote></details>
 
 <!-- question:end -->
 
