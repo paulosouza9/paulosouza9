@@ -22,11 +22,11 @@ Open TikTok and a 60-second lesson comes first. Then you decide if you still wan
 
 <!-- question:start -->
 
-**Which two keys have small bumps on them?**
+**A shop writes &quot;was €200, now €99&quot;. What is it using?**
 
-<details><summary>G and H</summary><blockquote>Not that one. Try another.</blockquote></details>
-<details><summary>F and J</summary><blockquote><b>Right.</b> They let your index fingers find home without looking down.</blockquote></details>
-<details><summary>A and ;</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>Anchoring</summary><blockquote><b>Right.</b> The first number you see shapes your judgment. Next to €200, €99 feels cheap.</blockquote></details>
+<details><summary>Scarcity</summary><blockquote>Not that one. Try another.</blockquote></details>
+<details><summary>Social proof</summary><blockquote>Not that one. Try another.</blockquote></details>
 
 <!-- question:end -->
 
